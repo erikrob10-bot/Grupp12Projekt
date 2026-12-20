@@ -43,6 +43,7 @@ public class PersonalLista extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         listPersonal = new javax.swing.JList<>();
         btnSök = new javax.swing.JButton();
+        btnGåTillbaka = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -58,6 +59,9 @@ public class PersonalLista extends javax.swing.JFrame {
         btnSök.setText("Sök");
         btnSök.addActionListener(this::btnSökActionPerformed);
 
+        btnGåTillbaka.setText("Gå tillbaka");
+        btnGåTillbaka.addActionListener(this::btnGåTillbakaActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -67,22 +71,25 @@ public class PersonalLista extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(txtfSök, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblAngeEpost)
-                    .addComponent(btnSök))
+                    .addComponent(btnSök)
+                    .addComponent(btnGåTillbaka))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 279, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(21, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap(41, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(lblAngeEpost)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(txtfSök, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnSök))
+                        .addComponent(btnSök)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnGåTillbaka))
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 253, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap())
         );
@@ -93,6 +100,16 @@ public class PersonalLista extends javax.swing.JFrame {
     private void btnSökActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSökActionPerformed
         
     }//GEN-LAST:event_btnSökActionPerformed
+
+    private void btnGåTillbakaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGåTillbakaActionPerformed
+        try{
+        new Avdelning (idb, inloggadAnvändare).setVisible(true);
+        this.setVisible(false);
+        }
+        catch(Exception ex)
+               {
+                }
+    }//GEN-LAST:event_btnGåTillbakaActionPerformed
 
     private void fyllPersonalLista()
     {
@@ -149,6 +166,7 @@ public class PersonalLista extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnGåTillbaka;
     private javax.swing.JButton btnSök;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblAngeEpost;

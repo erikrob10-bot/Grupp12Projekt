@@ -5,6 +5,7 @@
 package grupp12projekt;
 import oru.inf.InfDB;
 import oru.inf.InfException;
+import java.util.HashMap;
 /**
  *
  * @author eliaselvin
@@ -21,6 +22,7 @@ public class EgnaUppgifter extends javax.swing.JFrame {
     public EgnaUppgifter(InfDB idb , String inloggadAnvändare) {
         this.idb = idb;
         this.inloggadAnvändare = inloggadAnvändare;
+        fyllInformation();
         initComponents();
         
     }
@@ -35,6 +37,7 @@ public class EgnaUppgifter extends javax.swing.JFrame {
     private void initComponents() {
 
         btnTillbaka = new javax.swing.JButton();
+        txtUppgifter = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -46,16 +49,23 @@ public class EgnaUppgifter extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(27, 27, 27)
-                .addComponent(btnTillbaka)
-                .addContainerGap(280, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(27, 27, 27)
+                        .addComponent(btnTillbaka))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(150, 150, 150)
+                        .addComponent(txtUppgifter, javax.swing.GroupLayout.PREFERRED_SIZE, 197, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(53, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(22, 22, 22)
                 .addComponent(btnTillbaka)
-                .addContainerGap(255, Short.MAX_VALUE))
+                .addGap(66, 66, 66)
+                .addComponent(txtUppgifter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(166, Short.MAX_VALUE))
         );
 
         pack();
@@ -70,7 +80,20 @@ public class EgnaUppgifter extends javax.swing.JFrame {
                {
                 }
     }//GEN-LAST:event_btnTillbakaActionPerformed
+    private void fyllInformation()
+    {
+        try
+        {
+            String sql = "SELECT * FROM anstalld WHERE epost = '" + inloggadAnvändare + "'";
+           // System.out.println(sql);
+           HashMap<String, String> utskrivning = idb.fetchRow(sql);
+            
+            txtUppgifter.setText(utskrivning);
 
+        
+        }
+        catch(Exception ex){}
+    }
     /**
      * @param args the command line arguments
      */
@@ -98,5 +121,6 @@ public class EgnaUppgifter extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnTillbaka;
+    private javax.swing.JTextField txtUppgifter;
     // End of variables declaration//GEN-END:variables
 }

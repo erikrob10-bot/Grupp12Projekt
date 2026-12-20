@@ -22,7 +22,7 @@ public class Meny extends javax.swing.JFrame {
         this.idb = idb;
         this.inloggadAnvändare = inloggadAnvändare; 
         initComponents();
-        lblInloggadA.setText(inloggadAnvändare);
+        //lblInloggadA.setText(inloggadAnvändare);
     }
 
     /**
@@ -34,31 +34,102 @@ public class Meny extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        lblInloggadA = new javax.swing.JLabel();
+        btnAvdelning = new javax.swing.JButton();
+        btnUppgifter = new javax.swing.JButton();
+        btnProjekt = new javax.swing.JButton();
+        btnLoggaUt = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        lblInloggadA.setText("TEXT");
+        btnAvdelning.setText("Min avdelning");
+        btnAvdelning.addActionListener(this::btnAvdelningActionPerformed);
+
+        btnUppgifter.setText("Mina uppgifter");
+        btnUppgifter.addActionListener(this::btnUppgifterActionPerformed);
+
+        btnProjekt.setText("Mitt projekt");
+        btnProjekt.addActionListener(this::btnProjektActionPerformed);
+
+        btnLoggaUt.setText("Logga ut");
+        btnLoggaUt.addActionListener(this::btnLoggaUtActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(163, 163, 163)
-                .addComponent(lblInloggadA)
-                .addContainerGap(207, Short.MAX_VALUE))
+                .addGap(41, 41, 41)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(btnProjekt)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(btnAvdelning)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 51, Short.MAX_VALUE)
+                        .addComponent(btnUppgifter)
+                        .addGap(83, 83, 83))))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnLoggaUt)
+                .addGap(39, 39, 39))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(40, 40, 40)
-                .addComponent(lblInloggadA)
-                .addContainerGap(243, Short.MAX_VALUE))
+                .addGap(83, 83, 83)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnAvdelning)
+                    .addComponent(btnUppgifter))
+                .addGap(37, 37, 37)
+                .addComponent(btnProjekt)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 77, Short.MAX_VALUE)
+                .addComponent(btnLoggaUt)
+                .addGap(34, 34, 34))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnAvdelningActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAvdelningActionPerformed
+        
+        try{
+        new Avdelning(idb, inloggadAnvändare).setVisible(true);
+        this.setVisible(false);
+        }
+        catch(Exception ex)
+               {
+                }
+    }//GEN-LAST:event_btnAvdelningActionPerformed
+
+    private void btnUppgifterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUppgifterActionPerformed
+        try{
+        new EgnaUppgifter(idb,inloggadAnvändare).setVisible(true);
+        this.setVisible(false);
+        }
+        catch(Exception ex)
+               {
+                }
+    }//GEN-LAST:event_btnUppgifterActionPerformed
+
+    private void btnProjektActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProjektActionPerformed
+        try{
+        new EgetProjekt(idb,inloggadAnvändare).setVisible(true);
+        this.setVisible(false);
+        }
+        catch(Exception ex)
+               {
+                }
+    }//GEN-LAST:event_btnProjektActionPerformed
+
+    private void btnLoggaUtActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoggaUtActionPerformed
+        try{
+        new InloggningsFönster (idb).setVisible(true);
+        this.setVisible(false);
+        }
+        catch(Exception ex)
+               {
+                }
+    }//GEN-LAST:event_btnLoggaUtActionPerformed
 
     /**
      * @param args the command line arguments
@@ -86,6 +157,9 @@ public class Meny extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel lblInloggadA;
+    private javax.swing.JButton btnAvdelning;
+    private javax.swing.JButton btnLoggaUt;
+    private javax.swing.JButton btnProjekt;
+    private javax.swing.JButton btnUppgifter;
     // End of variables declaration//GEN-END:variables
 }

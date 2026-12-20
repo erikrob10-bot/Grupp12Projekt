@@ -34,27 +34,35 @@ public class Avdelning extends javax.swing.JFrame {
     private void initComponents() {
 
         btnTillbaka = new javax.swing.JButton();
+        btnLista = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         btnTillbaka.setText("Gå tillbaka");
         btnTillbaka.addActionListener(this::btnTillbakaActionPerformed);
 
+        btnLista.setText("Visa Personal lista");
+        btnLista.addActionListener(this::btnListaActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(27, 27, 27)
-                .addComponent(btnTillbaka)
-                .addContainerGap(280, Short.MAX_VALUE))
+                .addGap(40, 40, 40)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnTillbaka)
+                    .addComponent(btnLista))
+                .addContainerGap(223, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(22, 22, 22)
                 .addComponent(btnTillbaka)
-                .addContainerGap(255, Short.MAX_VALUE))
+                .addGap(60, 60, 60)
+                .addComponent(btnLista)
+                .addContainerGap(172, Short.MAX_VALUE))
         );
 
         pack();
@@ -69,6 +77,16 @@ public class Avdelning extends javax.swing.JFrame {
                {
                 }
     }//GEN-LAST:event_btnTillbakaActionPerformed
+
+    private void btnListaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnListaActionPerformed
+        try{
+        new PersonalLista(idb, inloggadAnvändare).setVisible(true);
+        this.setVisible(false);
+        }
+        catch(Exception ex)
+               {
+                }
+    }//GEN-LAST:event_btnListaActionPerformed
 
     /**
      * @param args the command line arguments
@@ -96,6 +114,7 @@ public class Avdelning extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnLista;
     private javax.swing.JButton btnTillbaka;
     // End of variables declaration//GEN-END:variables
 }

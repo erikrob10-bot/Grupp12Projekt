@@ -4,18 +4,22 @@
  */
 
 package grupp12projekt;
-
+ import oru.inf.InfDB;
+import oru.inf.InfException;
 /**
  *
  * @author eliaselvin
  */
 public class InloggningsFönster extends javax.swing.JFrame {
 
+    private InfDB idb;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(InloggningsFönster.class.getName());
 
     /** Creates new form InloggningsFönster */
-    public InloggningsFönster() {
+    public InloggningsFönster(InfDB idb) {
+        this.idb = idb; 
         initComponents();
+        lblFelMeddelande.setVisible(false );
     }
 
     /** This method is called from within the constructor to
@@ -31,7 +35,7 @@ public class InloggningsFönster extends javax.swing.JFrame {
         lblLösenord = new javax.swing.JLabel();
         lösenRuta = new javax.swing.JTextField();
         epostRuta = new javax.swing.JTextField();
-        jLabel3 = new javax.swing.JLabel();
+        lblFelMeddelande = new javax.swing.JLabel();
         btnLoggaIn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -40,31 +44,35 @@ public class InloggningsFönster extends javax.swing.JFrame {
 
         lblLösenord.setText("Lösenord");
 
-        jLabel3.setText("jLabel3");
+        lösenRuta.setText("password123");
+
+        epostRuta.setText("maria.g@example.com");
+
+        lblFelMeddelande.setForeground(new java.awt.Color(255, 0, 0));
+        lblFelMeddelande.setText("Felaktigt epost eller lösenord");
 
         btnLoggaIn.setText("Logga in");
+        btnLoggaIn.addActionListener(this::btnLoggaInActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGap(60, 60, 60)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(74, 74, 74)
                         .addComponent(lblEpost)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(epostRuta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(60, 60, 60)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(lblLösenord)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(lösenRuta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(btnLoggaIn)
-                            .addComponent(jLabel3))))
-                .addGap(0, 216, Short.MAX_VALUE))
+                        .addComponent(epostRuta, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(layout.createSequentialGroup()
+                            .addComponent(lblLösenord)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addComponent(lösenRuta, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(btnLoggaIn)
+                        .addComponent(lblFelMeddelande)))
+                .addGap(0, 145, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -80,12 +88,42 @@ public class InloggningsFönster extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 32, Short.MAX_VALUE)
                 .addComponent(btnLoggaIn)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel3)
+                .addComponent(lblFelMeddelande)
                 .addGap(60, 60, 60))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnLoggaInActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoggaInActionPerformed
+
+        String ePost = epostRuta.getText();
+        String lösenord = lösenRuta.getText();
+        
+        try
+        {
+            String sqlFråga = "SELECT losenord FROM anstalld WHERE epost = '" + ePost +  "'";
+            //System.out.println(sqlFråga);
+            String dbLösen = idb.fetchSingle(sqlFråga);
+            if(lösenord.equals(dbLösen ))
+            {
+                 new Meny(idb, ePost).setVisible(true);
+                 this.setVisible(false); 
+            }
+            else
+            {
+                lblFelMeddelande.setVisible(true);
+            }
+        
+        }
+        catch(Exception ex)
+        {
+            
+        }
+        
+        
+        
+    }//GEN-LAST:event_btnLoggaInActionPerformed
 
     /**
      * @param args the command line arguments
@@ -109,14 +147,14 @@ public class InloggningsFönster extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new InloggningsFönster().setVisible(true));
+        //java.awt.EventQueue.invokeLater(() -> //new InloggningsFönster().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnLoggaIn;
     private javax.swing.JTextField epostRuta;
-    private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel lblEpost;
+    private javax.swing.JLabel lblFelMeddelande;
     private javax.swing.JLabel lblLösenord;
     private javax.swing.JTextField lösenRuta;
     // End of variables declaration//GEN-END:variables

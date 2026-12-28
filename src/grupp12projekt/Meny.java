@@ -38,6 +38,7 @@ public class Meny extends javax.swing.JFrame {
         btnUppgifter = new javax.swing.JButton();
         btnProjekt = new javax.swing.JButton();
         btnLoggaUt = new javax.swing.JButton();
+        btnHallbarhetsmal = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -53,6 +54,9 @@ public class Meny extends javax.swing.JFrame {
         btnLoggaUt.setText("Logga ut");
         btnLoggaUt.addActionListener(this::btnLoggaUtActionPerformed);
 
+        btnHallbarhetsmal.setText("Hållbarhetsmål");
+        btnHallbarhetsmal.addActionListener(this::btnHallbarhetsmalActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -60,14 +64,13 @@ public class Meny extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(41, 41, 41)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnProjekt)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnAvdelning)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 51, Short.MAX_VALUE)
-                        .addComponent(btnUppgifter)
-                        .addGap(83, 83, 83))))
+                    .addComponent(btnAvdelning)
+                    .addComponent(btnProjekt))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 48, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnUppgifter)
+                    .addComponent(btnHallbarhetsmal))
+                .addGap(83, 83, 83))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnLoggaUt)
@@ -81,7 +84,9 @@ public class Meny extends javax.swing.JFrame {
                     .addComponent(btnAvdelning)
                     .addComponent(btnUppgifter))
                 .addGap(37, 37, 37)
-                .addComponent(btnProjekt)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnProjekt)
+                    .addComponent(btnHallbarhetsmal))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 77, Short.MAX_VALUE)
                 .addComponent(btnLoggaUt)
                 .addGap(34, 34, 34))
@@ -131,6 +136,17 @@ public class Meny extends javax.swing.JFrame {
                 }
     }//GEN-LAST:event_btnLoggaUtActionPerformed
 
+    private void btnHallbarhetsmalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHallbarhetsmalActionPerformed
+        try
+        {
+            new Hallbarhetsmal(idb, inloggadAnvändare).setVisible(true);
+            this.setVisible(false);
+        }
+        catch(Exception ex){
+            
+        }
+    }//GEN-LAST:event_btnHallbarhetsmalActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -158,6 +174,7 @@ public class Meny extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAvdelning;
+    private javax.swing.JButton btnHallbarhetsmal;
     private javax.swing.JButton btnLoggaUt;
     private javax.swing.JButton btnProjekt;
     private javax.swing.JButton btnUppgifter;

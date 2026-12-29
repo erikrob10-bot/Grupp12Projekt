@@ -70,6 +70,21 @@ public class Validering {
         }
         return resultat;
     }
+    public static boolean arSakerText(String text)
+    {
+        return harVarde(text) && !text.contains("'");
+    }
+    public static boolean arGiltigtTelefonnummer(String telefon)
+    {
+        if (!harVarde(telefon))
+        {
+            return false;
+        }
+        String t = telefon.trim();
+        return telefon.length() >= 6 && telefon.length() <= 20;
+        }
+    
+    
 }
     
     

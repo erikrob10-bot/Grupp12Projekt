@@ -6,6 +6,7 @@ package grupp12projekt;
 import oru.inf.InfDB;
 import oru.inf.InfException;
 import java.util.HashMap;
+import javax.swing.JOptionPane;
 /**
  *
  * @author eliaselvin
@@ -38,51 +39,137 @@ public class EgnaUppgifter extends javax.swing.JFrame {
     private void initComponents() {
 
         btnTillbaka = new javax.swing.JButton();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        txtAreaUppgifter = new javax.swing.JTextArea();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        lblAid = new javax.swing.JLabel();
+        lblAdtm = new javax.swing.JLabel();
+        lblAvd = new javax.swing.JLabel();
+        txtFornamn = new javax.swing.JTextField();
+        txtEfternamn = new javax.swing.JTextField();
+        txtAdress = new javax.swing.JTextField();
+        txtEpost = new javax.swing.JTextField();
+        txtTelefon = new javax.swing.JTextField();
+        txtLosenord = new javax.swing.JTextField();
+        btnSpara = new javax.swing.JButton();
+        lblAnställningsIDText = new javax.swing.JLabel();
+        lblAnställningsDatumText = new javax.swing.JLabel();
+        lblAvdelningText = new javax.swing.JLabel();
+        lblFornamnText = new javax.swing.JLabel();
+        lblEfternamnText = new javax.swing.JLabel();
+        lblAdressText = new javax.swing.JLabel();
+        lblEpostText = new javax.swing.JLabel();
+        lblTelefonText = new javax.swing.JLabel();
+        lblLösenordText = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         btnTillbaka.setText("Gå tillbaka");
         btnTillbaka.addActionListener(this::btnTillbakaActionPerformed);
 
-        txtAreaUppgifter.setEditable(false);
-        txtAreaUppgifter.setColumns(20);
-        txtAreaUppgifter.setRows(5);
-        jScrollPane1.setViewportView(txtAreaUppgifter);
+        btnSpara.setText("Spara");
+        btnSpara.addActionListener(this::btnSparaActionPerformed);
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        lblAnställningsIDText.setText("Anställnings ID");
+
+        lblAnställningsDatumText.setText("Anställnings Datum");
+
+        lblAvdelningText.setText("Avdelning");
+
+        lblFornamnText.setText("Förnamn");
+
+        lblEfternamnText.setText("Efternamn");
+
+        lblAdressText.setText("Adress");
+
+        lblEpostText.setText("Epost");
+
+        lblTelefonText.setText("Telefonnummer");
+
+        lblLösenordText.setText("Lösenord");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(27, 27, 27)
-                .addComponent(btnTillbaka)
-                .addContainerGap(280, Short.MAX_VALUE))
-            .addGroup(layout.createSequentialGroup()
-                .addGap(16, 16, 16)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 265, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(19, 19, 19))
+                .addGap(14, 14, 14)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblAnställningsIDText)
+                            .addComponent(lblAnställningsDatumText)
+                            .addComponent(lblAvdelningText)
+                            .addComponent(lblFornamnText)
+                            .addComponent(lblEfternamnText)
+                            .addComponent(lblAdressText)
+                            .addComponent(lblEpostText)
+                            .addComponent(lblTelefonText)
+                            .addComponent(lblLösenordText))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(txtEfternamn, javax.swing.GroupLayout.DEFAULT_SIZE, 166, Short.MAX_VALUE)
+                            .addComponent(txtFornamn)
+                            .addComponent(lblAvd, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lblAdtm, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lblAid, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtAdress)
+                            .addComponent(txtEpost)
+                            .addComponent(txtTelefon)
+                            .addComponent(txtLosenord))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(btnTillbaka)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 184, Short.MAX_VALUE)
+                        .addComponent(btnSpara)
+                        .addGap(37, 37, 37))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(22, 22, 22)
-                .addComponent(btnTillbaka)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(62, 62, 62)
-                        .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(22, 22, 22)
+                        .addComponent(btnSpara))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(btnTillbaka)))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(18, 18, 18)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 231, Short.MAX_VALUE)
-                        .addContainerGap())))
+                        .addComponent(lblAnställningsIDText)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(lblAdtm, javax.swing.GroupLayout.PREFERRED_SIZE, 19, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblAnställningsDatumText))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(lblAvdelningText))
+                            .addComponent(lblAvd, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 14, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(7, 7, 7)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(txtFornamn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblFornamnText))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(txtEfternamn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblEfternamnText))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(txtAdress, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblAdressText))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(txtEpost, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblEpostText))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(txtTelefon, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblTelefonText))
+                        .addGap(5, 5, 5)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(txtLosenord, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblLösenordText)))
+                    .addComponent(lblAid, javax.swing.GroupLayout.PREFERRED_SIZE, 17, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
@@ -97,6 +184,10 @@ public class EgnaUppgifter extends javax.swing.JFrame {
                {
                 }
     }//GEN-LAST:event_btnTillbakaActionPerformed
+
+    private void btnSparaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSparaActionPerformed
+        
+    }//GEN-LAST:event_btnSparaActionPerformed
     private void fyllInformation()
     {
         try
@@ -109,25 +200,30 @@ public class EgnaUppgifter extends javax.swing.JFrame {
             
            if(utskrivning  !=null)
            {
-               String text = "Anställnings-ID: " + utskrivning.get("aid") + "\n"
-                        + "Förnamn: " + utskrivning.get("fornamn") + "\n"
-                        + "Efternamn: " + utskrivning.get("efternamn") + "\n"
-                        + "Adress: " + utskrivning.get("adress") + "\n"
-                        + "E-post: " + utskrivning.get("epost") + "\n"
-                        + "Telefon: " + utskrivning.get("telefon") + "\n"
-                        + "Anställningsdatum: " + utskrivning.get("anstallningsdatum") + "\n"
-                        + "Lösenord: " + utskrivning.get("losenord") + "\n"
-                        + "Avdelning: " + utskrivning.get("avdelning") + ", " + utskrivning.get("namn");
-               
-           txtAreaUppgifter.setText(text);
+               lblAid.setText(utskrivning.get("aid"));
+            lblAdtm.setText(utskrivning.get("anstallningsdatum"));
+            lblAvd.setText(utskrivning.get("avdelning") + " - " + utskrivning.get("namn"));
+
+            
+            txtFornamn.setText(utskrivning.get("fornamn"));
+            txtEfternamn.setText(utskrivning.get("efternamn"));
+            txtAdress.setText(utskrivning.get("adress"));
+            txtEpost.setText(utskrivning.get("epost"));
+            txtTelefon.setText(utskrivning.get("telefon"));
+            txtLosenord.setText(utskrivning.get("losenord"));
+           
           
+           }
+           else
+           {
+               JOptionPane.showMessageDialog(this, "Hittade inga uppgifter för: " + inloggadAnvändare);
            }
 
         
         }
         catch(Exception ex)
         {
-            System.out.println("Databasfel: " + ex.getMessage());
+            JOptionPane.showMessageDialog(this, "Kunde inte hämta uppgifter: " + ex.getMessage());
        
         }
     }
@@ -157,9 +253,25 @@ public class EgnaUppgifter extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnSpara;
     private javax.swing.JButton btnTillbaka;
-    private javax.swing.JComboBox<String> jComboBox1;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextArea txtAreaUppgifter;
+    private javax.swing.JLabel lblAdressText;
+    private javax.swing.JLabel lblAdtm;
+    private javax.swing.JLabel lblAid;
+    private javax.swing.JLabel lblAnställningsDatumText;
+    private javax.swing.JLabel lblAnställningsIDText;
+    private javax.swing.JLabel lblAvd;
+    private javax.swing.JLabel lblAvdelningText;
+    private javax.swing.JLabel lblEfternamnText;
+    private javax.swing.JLabel lblEpostText;
+    private javax.swing.JLabel lblFornamnText;
+    private javax.swing.JLabel lblLösenordText;
+    private javax.swing.JLabel lblTelefonText;
+    private javax.swing.JTextField txtAdress;
+    private javax.swing.JTextField txtEfternamn;
+    private javax.swing.JTextField txtEpost;
+    private javax.swing.JTextField txtFornamn;
+    private javax.swing.JTextField txtLosenord;
+    private javax.swing.JTextField txtTelefon;
     // End of variables declaration//GEN-END:variables
 }

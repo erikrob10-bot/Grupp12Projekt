@@ -120,6 +120,7 @@ public class PersonalLista extends javax.swing.JFrame {
             //System.out.println(sql);
             ArrayList<HashMap<String, String>> rader = idb.fetchRows(sql);
             
+            
             DefaultListModel<String> model = new DefaultListModel<>();
             if(rader != null)
             {

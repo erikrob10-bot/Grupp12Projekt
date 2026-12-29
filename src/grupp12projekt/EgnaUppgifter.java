@@ -22,8 +22,9 @@ public class EgnaUppgifter extends javax.swing.JFrame {
     public EgnaUppgifter(InfDB idb , String inloggadAnvändare) {
         this.idb = idb;
         this.inloggadAnvändare = inloggadAnvändare;
-        fyllInformation();
+        
         initComponents();
+        fyllInformation();
         
     }
 
@@ -46,6 +47,7 @@ public class EgnaUppgifter extends javax.swing.JFrame {
         btnTillbaka.setText("Gå tillbaka");
         btnTillbaka.addActionListener(this::btnTillbakaActionPerformed);
 
+        txtAreaUppgifter.setEditable(false);
         txtAreaUppgifter.setColumns(20);
         txtAreaUppgifter.setRows(5);
         jScrollPane1.setViewportView(txtAreaUppgifter);
@@ -59,12 +61,13 @@ public class EgnaUppgifter extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(27, 27, 27)
                 .addComponent(btnTillbaka)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(280, Short.MAX_VALUE))
             .addGroup(layout.createSequentialGroup()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(43, 43, 43)
+                .addGap(16, 16, 16)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 265, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 51, Short.MAX_VALUE))
+                .addGap(19, 19, 19))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -73,12 +76,13 @@ public class EgnaUppgifter extends javax.swing.JFrame {
                 .addComponent(btnTillbaka)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(59, 59, 59)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(62, 62, 62)
+                        .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(85, 85, 85)
-                        .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(105, Short.MAX_VALUE))
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 231, Short.MAX_VALUE)
+                        .addContainerGap())))
         );
 
         pack();
@@ -97,15 +101,35 @@ public class EgnaUppgifter extends javax.swing.JFrame {
     {
         try
         {
-            String sql = "SELECT * FROM anstalld WHERE epost = '" + inloggadAnvändare + "'";
-           // System.out.println(sql);
+            String sql = "select anstalld.*,namn from anstalld "
+     + "join avdelning a on anstalld.avdelning = a.avdid "
+    +"where anstalld.epost = '" + inloggadAnvändare + "'";
+            //System.out.println(sql);
            HashMap<String, String> utskrivning = idb.fetchRow(sql);
             
-            txtAreaUppgifter.setText(sql);
+           if(utskrivning  !=null)
+           {
+               String text = "Anställnings-ID: " + utskrivning.get("aid") + "\n"
+                        + "Förnamn: " + utskrivning.get("fornamn") + "\n"
+                        + "Efternamn: " + utskrivning.get("efternamn") + "\n"
+                        + "Adress: " + utskrivning.get("adress") + "\n"
+                        + "E-post: " + utskrivning.get("epost") + "\n"
+                        + "Telefon: " + utskrivning.get("telefon") + "\n"
+                        + "Anställningsdatum: " + utskrivning.get("anstallningsdatum") + "\n"
+                        + "Lösenord: " + utskrivning.get("losenord") + "\n"
+                        + "Avdelning: " + utskrivning.get("avdelning") + ", " + utskrivning.get("namn");
+               
+           txtAreaUppgifter.setText(text);
+          
+           }
 
         
         }
-        catch(Exception ex){}
+        catch(Exception ex)
+        {
+            System.out.println("Databasfel: " + ex.getMessage());
+       
+        }
     }
     /**
      * @param args the command line arguments

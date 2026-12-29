@@ -14,7 +14,7 @@ public class Grupp12Projekt {
     
     private static InfDB idb;
 
-    /**
+    /** 
      * @param args the command line arguments
      */
     public static void main(String[] args) {

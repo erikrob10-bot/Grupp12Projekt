@@ -243,7 +243,7 @@ public class EgnaUppgifter extends javax.swing.JFrame {
             idb.update(sql);
             
             fyllInformation();
-            JOptionPane.showMessageDialog(this, "Dina uppgifter har uppdateras!");
+            JOptionPane.showMessageDialog( this, "Dina uppgifter har uppdateras!");
             
             }
             catch(InfException e)

@@ -186,6 +186,71 @@ public class EgnaUppgifter extends javax.swing.JFrame {
     }//GEN-LAST:event_btnTillbakaActionPerformed
 
     private void btnSparaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSparaActionPerformed
+       
+        String fornamn = txtFornamn.getText().trim();
+        String efternamn = txtEfternamn.getText().trim();
+        String adress = txtAdress.getText().trim();
+        String epost = txtEpost.getText().trim();
+        String telefon = txtTelefon.getText().trim();
+        String losenord = txtLosenord.getText().trim();
+        
+        
+        if(!Validering.arEnTextRemsaEndast(fornamn))
+                {
+                    
+                    JOptionPane.showMessageDialog(this, "Fyll i ett giltigt förnamn.");
+                }
+        else if(!Validering.arEnTextRemsaEndast(efternamn))
+                {
+                    
+                    JOptionPane.showMessageDialog(this, "Fyll i ett giltigt efternamn.");
+                }
+        else if(!Validering.arSakerText(adress))
+                {
+                    
+                    JOptionPane.showMessageDialog(this, "Din adress får ej innehålla en apostrof ('), fyll i en utan! ");
+                    
+                }
+        
+        else if(!Validering.giltigEpost(epost))
+                {
+                    
+                    JOptionPane.showMessageDialog(this, "Fyll i en giltig epostadress");
+                }
+        else if(!Validering.arGiltigtTelefonnummer(telefon))
+                {
+                    
+                    JOptionPane.showMessageDialog(this, "Fyll i ett giltigt telefonnummer");
+                }
+        else if(!Validering.arSakerText(losenord))
+                {
+                    
+                    JOptionPane.showMessageDialog(this, "Fyll i ett lösenord utan apostrof (') ");
+                }
+        else if (!Validering.epostArLedig(idb, epost, inloggadAnvändare))
+        {
+            
+            JOptionPane.showMessageDialog(this, "EpostAdressen används redan av någon annan, vänligen välj en ny.");
+        }
+        else
+        {
+            try
+            {
+            
+            
+                String sql = "Update anstalld set fornamn = '" + fornamn + "', efternamn = '"+ efternamn + "', adress = '" + adress + "', epost = '" + epost + "' ,telefon = '" + telefon + "' ,losenord = '" + losenord + "' where epost = '" + inloggadAnvändare + "'";
+            //System.out.println(sql);
+            idb.update(sql);
+            
+            fyllInformation();
+            JOptionPane.showMessageDialog(this, "Dina uppgifter har uppdateras!");
+            
+            }
+            catch(InfException e)
+            {
+                JOptionPane.showMessageDialog(this, "Kunde inte spara: " + e.getMessage());
+            }
+        }
         
     }//GEN-LAST:event_btnSparaActionPerformed
     private void fyllInformation()

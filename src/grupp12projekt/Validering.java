@@ -76,13 +76,49 @@ public class Validering {
     }
     public static boolean arGiltigtTelefonnummer(String telefon)
     {
-        if (!harVarde(telefon))
+        if (!arSakerText(telefon))
         {
             return false;
         }
         String t = telefon.trim();
-        return telefon.length() >= 6 && telefon.length() <= 20;
+        return t.length() >= 6 && t.length() <= 20 && t.matches("[0-9 +-]+");
         }
+    
+    public static boolean epostArLedig(InfDB idb, String nyEpost, String nuvarandeEpost)
+{
+    boolean resultat = false;
+
+    if (nyEpost.equalsIgnoreCase(nuvarandeEpost))
+    {
+        resultat = true;
+    }
+    else
+    {
+        try
+        {
+            String sqlFråga = "select aid from anstalld where epost = '" + nyEpost + "'";
+                System.out.println(sqlFråga);
+            String dbAid = idb.fetchSingle(sqlFråga);
+
+            if (dbAid == null)
+            {
+                resultat = true;
+            }
+        }
+        catch (InfException e)
+        {
+            JOptionPane.showMessageDialog(null, "Något gick fel med databasen!");
+        }
+    }
+
+    return resultat;
+}
+    public static boolean arEnTextRemsaEndast(String text)
+    {
+        return arSakerText(text)&& text.matches("[a-zA-ZåäöÅÄÖÜüéÉ ]+");
+        
+    }
+    
     
     
 }

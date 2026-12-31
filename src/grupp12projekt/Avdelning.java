@@ -35,6 +35,7 @@ public class Avdelning extends javax.swing.JFrame {
 
         btnTillbaka = new javax.swing.JButton();
         btnLista = new javax.swing.JButton();
+        btnAvdelningensProjekt = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -44,6 +45,9 @@ public class Avdelning extends javax.swing.JFrame {
         btnLista.setText("Visa Personal lista");
         btnLista.addActionListener(this::btnListaActionPerformed);
 
+        btnAvdelningensProjekt.setText("Visa avdelningens projekt");
+        btnAvdelningensProjekt.addActionListener(this::btnAvdelningensProjektActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -51,9 +55,14 @@ public class Avdelning extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(40, 40, 40)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnTillbaka)
-                    .addComponent(btnLista))
-                .addContainerGap(223, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(btnTillbaka)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(btnLista)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnAvdelningensProjekt)
+                        .addGap(67, 67, 67))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -61,7 +70,9 @@ public class Avdelning extends javax.swing.JFrame {
                 .addGap(22, 22, 22)
                 .addComponent(btnTillbaka)
                 .addGap(60, 60, 60)
-                .addComponent(btnLista)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnLista)
+                    .addComponent(btnAvdelningensProjekt))
                 .addContainerGap(172, Short.MAX_VALUE))
         );
 
@@ -87,6 +98,19 @@ public class Avdelning extends javax.swing.JFrame {
                {
                 }
     }//GEN-LAST:event_btnListaActionPerformed
+
+    private void btnAvdelningensProjektActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAvdelningensProjektActionPerformed
+        try
+        {
+            new AvdelningensProjekt(idb,inloggadAnvändare).setVisible(true);
+            this.setVisible(false);
+            
+        }
+        catch(Exception e)
+        {
+            
+        }
+    }//GEN-LAST:event_btnAvdelningensProjektActionPerformed
 
     /**
      * @param args the command line arguments
@@ -114,6 +138,7 @@ public class Avdelning extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAvdelningensProjekt;
     private javax.swing.JButton btnLista;
     private javax.swing.JButton btnTillbaka;
     // End of variables declaration//GEN-END:variables

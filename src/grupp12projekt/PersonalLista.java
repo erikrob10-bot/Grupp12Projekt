@@ -7,6 +7,7 @@ import oru.inf.InfDB;
 import oru.inf.InfException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -44,10 +45,11 @@ public class PersonalLista extends javax.swing.JFrame {
         btnGåTillbaka = new javax.swing.JButton();
         jScrollPane2 = new javax.swing.JScrollPane();
         txtAreaPersonal = new javax.swing.JTextArea();
+        btnVisaAlla = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        lblAngeEpost.setText("Ange epost");
+        lblAngeEpost.setText("Ange epost eller Namn");
 
         btnSök.setText("Sök");
         btnSök.addActionListener(this::btnSökActionPerformed);
@@ -55,9 +57,13 @@ public class PersonalLista extends javax.swing.JFrame {
         btnGåTillbaka.setText("Gå tillbaka");
         btnGåTillbaka.addActionListener(this::btnGåTillbakaActionPerformed);
 
+        txtAreaPersonal.setEditable(false);
         txtAreaPersonal.setColumns(20);
         txtAreaPersonal.setRows(5);
         jScrollPane2.setViewportView(txtAreaPersonal);
+
+        btnVisaAlla.setText("Visa alla");
+        btnVisaAlla.addActionListener(this::btnVisaAllaActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -66,18 +72,26 @@ public class PersonalLista extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnGåTillbaka)
-                    .addComponent(txtfSök, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblAngeEpost)
-                    .addComponent(btnSök))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 27, Short.MAX_VALUE)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addComponent(btnGåTillbaka)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnSök)
+                            .addComponent(txtfSök, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 30, Short.MAX_VALUE)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(42, 42, 42))
+                .addGap(18, 18, 18))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnVisaAlla)
+                .addGap(102, 102, 102))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap(41, Short.MAX_VALUE)
+                .addContainerGap(12, Short.MAX_VALUE)
+                .addComponent(btnVisaAlla)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(lblAngeEpost)
@@ -95,6 +109,51 @@ public class PersonalLista extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSökActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSökActionPerformed
+        String sokText = txtfSök.getText().trim().toLowerCase();
+        if(!Validering.arSakerText(sokText))
+        {
+            JOptionPane.showMessageDialog(this,"Ange ett godkännt namn eller epost, försök igen.");
+            return;
+        }
+        txtAreaPersonal.setText("");
+        try
+        {
+            String sqlAvdelning = "Select avdelning from anstalld where epost = '"+ inloggadAnvändare + "'";
+            String avdID = idb.fetchSingle(sqlAvdelning);
+            if(avdID == null)
+            {
+                txtAreaPersonal.setText("Det gick inte att hitta din avdelning, kontakta närmsta chef.");
+                return;
+            }
+           String sqlFragan = "Select anstalld.aid from anstalld   join handlaggare on anstalld.aid = handlaggare.aid where anstalld.avdelning = " + avdID;
+           ArrayList<String> handläggareListan = idb.fetchColumn(sqlFragan);
+          
+           if (handläggareListan != null)
+           { 
+           for(String aidLista : handläggareListan)
+           {
+               String fornamn = idb.fetchSingle("Select fornamn from anstalld where aid = "+ aidLista);
+               String efternamn = idb.fetchSingle("Select efternamn from anstalld where aid = "+ aidLista);
+               String epost  = idb.fetchSingle("Select epost from anstalld where aid = "+ aidLista);
+               String telefonnummer = idb.fetchSingle("Select telefon from anstalld where aid = "+ aidLista);
+               
+               String helaSokningen = (fornamn + " "+ efternamn + " "+ epost).toLowerCase();
+               
+               if(helaSokningen.contains(sokText))
+               {
+                   txtAreaPersonal.append("Namn: " + fornamn + " "+ efternamn + "\n");
+                txtAreaPersonal.append("Epost: " + epost + "\n");
+                txtAreaPersonal.append("Telefonnummer: " + telefonnummer + "\n");
+                txtAreaPersonal.append("\n");
+               }
+           }
+           }
+            
+        }
+        catch(InfException e)
+        {
+            JOptionPane.showMessageDialog(this, "Felmeddelande "+e.getMessage());
+        }
         
     }//GEN-LAST:event_btnSökActionPerformed
 
@@ -107,6 +166,10 @@ public class PersonalLista extends javax.swing.JFrame {
                {
                 }
     }//GEN-LAST:event_btnGåTillbakaActionPerformed
+
+    private void btnVisaAllaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVisaAllaActionPerformed
+        fyllPersonalListan();
+    }//GEN-LAST:event_btnVisaAllaActionPerformed
     public void fyllPersonalListan()
     {
         txtAreaPersonal.setText("");
@@ -133,7 +196,7 @@ public class PersonalLista extends javax.swing.JFrame {
         catch(InfException e)
             
         {
-            //JOptionPane.showMessageDialog(this, "Felmeddalde "+ e.getMessage());
+            JOptionPane.showMessageDialog(this, "Felmeddalde "+ e.getMessage());
         }
     }
     
@@ -168,6 +231,7 @@ public class PersonalLista extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnGåTillbaka;
     private javax.swing.JButton btnSök;
+    private javax.swing.JButton btnVisaAlla;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JLabel lblAngeEpost;
     private javax.swing.JTextArea txtAreaPersonal;

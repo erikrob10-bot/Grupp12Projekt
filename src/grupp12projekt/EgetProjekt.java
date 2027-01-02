@@ -5,6 +5,9 @@
 package grupp12projekt;
 import oru.inf.InfDB;
 import oru.inf.InfException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import javax.swing.JOptionPane;
 /**
  *
  * @author eliaselvin
@@ -21,6 +24,10 @@ public class EgetProjekt extends javax.swing.JFrame {
         this.idb = idb;
         this.inloggadAnvändare = inloggadAnvändare;
         initComponents();
+        fyllProjektLista();
+                
+                    
+                
     }
 
     /**
@@ -33,27 +40,41 @@ public class EgetProjekt extends javax.swing.JFrame {
     private void initComponents() {
 
         btnTillbaka = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        txtaProjektListan = new javax.swing.JTextArea();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         btnTillbaka.setText("Gå tillbaka");
         btnTillbaka.addActionListener(this::btnTillbakaActionPerformed);
 
+        txtaProjektListan.setEditable(false);
+        txtaProjektListan.setColumns(20);
+        txtaProjektListan.setRows(5);
+        jScrollPane1.setViewportView(txtaProjektListan);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(27, 27, 27)
-                .addComponent(btnTillbaka)
-                .addContainerGap(280, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(27, 27, 27)
+                        .addComponent(btnTillbaka))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(73, 73, 73)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(93, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(22, 22, 22)
                 .addComponent(btnTillbaka)
-                .addContainerGap(255, Short.MAX_VALUE))
+                .addGap(57, 57, 57)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(48, Short.MAX_VALUE))
         );
 
         pack();
@@ -68,7 +89,52 @@ public class EgetProjekt extends javax.swing.JFrame {
                {
                 }
     }//GEN-LAST:event_btnTillbakaActionPerformed
-
+    private void fyllProjektLista()
+    
+    {
+        try
+        {
+        String sql = "Select projekt.pid, projekt.projektnamn, projekt.beskrivning, projekt.kostnad, projekt.startdatum, projekt.slutdatum, projekt.status, projekt.prioritet from projekt join ans_proj  on projekt.pid = ans_proj.pid join anstalld on ans_proj.aid = anstalld.aid where anstalld.epost = '"+ inloggadAnvändare + "'";
+        ArrayList<HashMap<String, String>> projektListan = idb.fetchRows(sql);
+        
+        if(projektListan == null || projektListan.isEmpty())
+        {
+            txtaProjektListan.setText("Du är inte tilldelad något projekt.");
+        }
+        
+        for (HashMap<String, String> rad : projektListan) 
+        {
+            String pid = rad.get("pid");
+            String projektnamn = rad.get("projektnamn");
+            String beskrivning = rad.get("beskrivning");
+            String startdatum = rad.get("startdatum");
+            String slutdatum = rad.get("slutdatum");
+            String kostnad = rad.get("kostnad");
+            String status = rad.get("status");
+            String prioritet = rad.get("prioritet");
+            
+            
+            
+            txtaProjektListan.append("ProjektID: "+ pid +"\n");
+            txtaProjektListan.append("ProjektNamn: "+ projektnamn +"\n");
+            txtaProjektListan.append("Beskrivning: "+ beskrivning +"\n");
+            txtaProjektListan.append("Startdatum: "+ startdatum +"\n");
+            txtaProjektListan.append("Slutdatum: "+ slutdatum +"\n");
+            txtaProjektListan.append("Kostnad: "+ kostnad +"\n");
+            txtaProjektListan.append("Status: "+ status +"\n");
+            txtaProjektListan.append("Prioritet: "+ prioritet +"\n");
+            
+        }
+        }
+        catch(Exception e)
+                {
+                JOptionPane.showMessageDialog(this, "Felmeddelande kontakta chef.");
+                }
+                
+                    
+                
+        
+    }
     /**
      * @param args the command line arguments
      */
@@ -96,5 +162,7 @@ public class EgetProjekt extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnTillbaka;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTextArea txtaProjektListan;
     // End of variables declaration//GEN-END:variables
 }

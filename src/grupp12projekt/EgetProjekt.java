@@ -42,6 +42,7 @@ public class EgetProjekt extends javax.swing.JFrame {
         btnTillbaka = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         txtaProjektListan = new javax.swing.JTextArea();
+        btnVisaPartners = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -53,27 +54,32 @@ public class EgetProjekt extends javax.swing.JFrame {
         txtaProjektListan.setRows(5);
         jScrollPane1.setViewportView(txtaProjektListan);
 
+        btnVisaPartners.setText("Visa partners på mina projekt");
+        btnVisaPartners.addActionListener(this::btnVisaPartnersActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGap(27, 27, 27)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 289, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(27, 27, 27)
-                        .addComponent(btnTillbaka))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(73, 73, 73)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(93, Short.MAX_VALUE))
+                        .addComponent(btnTillbaka)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnVisaPartners)))
+                .addContainerGap(72, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(22, 22, 22)
-                .addComponent(btnTillbaka)
-                .addGap(57, 57, 57)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnTillbaka)
+                    .addComponent(btnVisaPartners))
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 189, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(48, Short.MAX_VALUE))
         );
 
@@ -89,6 +95,16 @@ public class EgetProjekt extends javax.swing.JFrame {
                {
                 }
     }//GEN-LAST:event_btnTillbakaActionPerformed
+
+    private void btnVisaPartnersActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVisaPartnersActionPerformed
+        try{
+        new UppgifterPartners (idb, inloggadAnvändare).setVisible(true);
+        this.setVisible(false);
+        }
+        catch(Exception ex)
+               {
+                }
+    }//GEN-LAST:event_btnVisaPartnersActionPerformed
     private void fyllProjektLista()
     
     {
@@ -123,6 +139,7 @@ public class EgetProjekt extends javax.swing.JFrame {
             txtaProjektListan.append("Kostnad: "+ kostnad +"\n");
             txtaProjektListan.append("Status: "+ status +"\n");
             txtaProjektListan.append("Prioritet: "+ prioritet +"\n");
+            txtaProjektListan.append("\n");
             
         }
         }
@@ -162,6 +179,7 @@ public class EgetProjekt extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnTillbaka;
+    private javax.swing.JButton btnVisaPartners;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextArea txtaProjektListan;
     // End of variables declaration//GEN-END:variables
